@@ -124,8 +124,8 @@ std::string formatujKwote(Grosze kwota) {
 std::int64_t zaokraglijPolowkowoWGore(std::int64_t licznik, std::int64_t mianownik) {
     std::int64_t iloraz = modul(licznik) / mianownik;
     const std::int64_t reszta = modul(licznik) % mianownik;
-    // reszta >= polowa mianownika, zapisane bez mnozenia 2 * reszta (przepelnienie)
-    if (reszta >= mianownik - reszta) {
+    // reszta powyzej polowy mianownika, zapisane bez mnozenia 2 * reszta (przepelnienie)
+    if (reszta > mianownik - reszta) {
         ++iloraz;
     }
     return licznik < 0 ? -iloraz : iloraz;
