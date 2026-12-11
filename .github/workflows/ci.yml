@@ -72,7 +72,7 @@ jobs:
           mkdir -p wynik
           NIEZALICZONE=0
           sprawdz() {
-            ../kalkulator_sklepowy < "$2" > "wynik/$2"
+            tr -d '\r' < "$2" | ../kalkulator_sklepowy > "wynik/$2"
             if grep -Fq "$3" "wynik/$2"; then
               echo "$1 ZALICZONY"
             else
