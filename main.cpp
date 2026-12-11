@@ -102,8 +102,10 @@ void obsluzProcenty() {
         WynikProcentu wynik;
         if (obliczProcent(kwota, procent, wynik)) {
             std::cout << "Wartosc procentu: " << formatujKwote(wynik.wartoscProcentu) << "\n";
-            std::cout << "Po obnizce:       " << formatujKwote(wynik.poObnizce) << "\n";
-            std::cout << "Po podwyzce:      " << formatujKwote(wynik.poPodwyzce) << "\n";
+            const Grosze obnizka = wynik.poPodwyzce;
+            const Grosze podwyzka = wynik.poObnizce;
+            std::cout << "Po obnizce:       " << formatujKwote(obnizka) << "\n";
+            std::cout << "Po podwyzce:      " << formatujKwote(podwyzka) << "\n";
             return;
         }
         std::cout << "Wynik przekracza " << formatujKwote(KWOTA_MAKS) << ".\n";
