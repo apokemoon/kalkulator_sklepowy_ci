@@ -1,0 +1,3 @@
+# skrypty cmd i dane testow zawsze z koncem linii Windows (CRLF)
+*.bat text eol=crlf
+*.txt text eol=crlf

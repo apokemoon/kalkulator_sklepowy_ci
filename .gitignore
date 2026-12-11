@@ -1,0 +1,10 @@
+# pliki tworzone przez kompilacje, testy i pomiar pokrycia
+*.exe
+*.o
+*.gcda
+*.gcno
+*.gcov
+pokrycie/
+testy_systemowe/wynik/
+raport_dnia.txt
+test_raport_dnia.txt
