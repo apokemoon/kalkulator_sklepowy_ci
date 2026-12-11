@@ -222,7 +222,7 @@ void uruchomMenu() {
 
 }  // namespace
 
-int main() { int nieuzywana = 0;
+int main() {
     try {
         uruchomMenu();
     } catch (const KoniecDanych&) {
