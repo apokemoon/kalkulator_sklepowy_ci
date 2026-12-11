@@ -115,9 +115,7 @@ std::string formatujKwote(Grosze kwota) {
         zloteWGrupach += zlote[i];
     }
     std::string grosze = std::to_string(bezZnaku % GROSZE_W_ZLOTYM);
-    if (grosze.size() < MAKS_MIEJSC_PO_PRZECINKU) {
-        grosze.insert(0, "0");
-    }
+    grosze.insert(0, MAKS_MIEJSC_PO_PRZECINKU - grosze.size(), '0');  // "5" -> "05"
     return (kwota < 0 ? "-" : "") + zloteWGrupach + "," + grosze + " zl";
 }
 
