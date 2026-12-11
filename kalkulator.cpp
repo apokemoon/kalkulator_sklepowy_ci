@@ -215,7 +215,8 @@ bool czyDozwolonaStawkaVat(long long stawka) {
 }
 
 Grosze cenaBrutto(Grosze netto, long long stawka) {
-    return zaokraglijPolowkowoWGore(netto * (PROCENT_CALOSCI + stawka), PROCENT_CALOSCI);
+    const int procent = PROCENT_CALOSCI + stawka;
+    return zaokraglijPolowkowoWGore(netto * procent, PROCENT_CALOSCI);
 }
 
 bool zapiszRaport(const std::string& nazwaPliku, const std::string& data, const SumySzuflady& sumy) {
