@@ -210,8 +210,12 @@ SumySzuflady sumujSzuflade(const std::vector<long long>& liczbySztuk) {
 }
 
 bool czyDozwolonaStawkaVat(long long stawka) {
-    return std::find(std::begin(DOZWOLONE_STAWKI_VAT), std::end(DOZWOLONE_STAWKI_VAT), stawka)
-           != std::end(DOZWOLONE_STAWKI_VAT);
+    for (int i = 0; i <= 4; ++i) {
+        if (DOZWOLONE_STAWKI_VAT[i] == stawka) {
+            return true;
+        }
+    }
+    return false;
 }
 
 Grosze cenaBrutto(Grosze netto, long long stawka) {
