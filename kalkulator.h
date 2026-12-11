@@ -93,6 +93,9 @@ bool czyDozwolonaStawkaVat(long long stawka);
 // Cena brutto z ceny netto i dozwolonej stawki VAT w procentach (UC-6, BR-6, BR-4).
 Grosze cenaBrutto(Grosze netto, long long stawka);
 
+// Reszta do wydania klientowi: zaplacono - doZaplaty. Zwraca -1, gdy klient zaplacil za malo.
+Grosze obliczReszte(Grosze zaplacono, Grosze doZaplaty);
+
 // Dopisuje na koncu pliku tekstowego linie raportu dnia "data;banknoty;bilon;razem", np.
 // "2026-10-14;1 630,00 zl;98,49 zl;1 728,49 zl" (UC-7); kwoty jak w formatujKwote.
 // Data i nazwa pliku sa parametrami (CR-17). Zwraca false, gdy pliku nie da sie otworzyc albo zapisac.
