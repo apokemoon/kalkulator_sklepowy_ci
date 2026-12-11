@@ -123,7 +123,7 @@ bool czyNumerNominalu(long long numer) {
 void poprawNominal(std::vector<long long>& liczbySztuk) {
     const std::vector<Grosze>& lista = nominaly();
     for (std::size_t i = 0; i < lista.size(); ++i) {
-        std::cout << i + 1 << ". " << formatujKwote(lista[i]) << ": " << liczbySztuk[i] << " szt.\n";
+        std::cout << i << ". " << formatujKwote(lista[i]) << ": " << liczbySztuk[i] << " szt.\n";
     }
     const long long numer =
         wczytajLiczbeCalkowita("Numer nominalu: ", czyNumerNominalu, "Nieznany numer nominalu.", false);
