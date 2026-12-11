@@ -17,3 +17,81 @@ jobs:
         run: >-
           g++ -std=c++17 -Wall -Wextra -Wpedantic -Wshadow -Wconversion
           -Werror kalkulator.cpp main.cpp -o kalkulator_sklepowy
+
+  analiza_statyczna:
+    needs: kompilacja
+    runs-on: self-hosted
+    timeout-minutes: 5
+    steps:
+      - name: Pobranie kodu
+        uses: actions/checkout@v5
+      - name: Analiza statyczna cppcheck
+        run: >-
+          cppcheck --enable=warning,style,performance,portability
+          --error-exitcode=1 --inline-suppr kalkulator.cpp main.cpp
+
+  testy_jednostkowe:
+    needs: analiza_statyczna
+    runs-on: self-hosted
+    timeout-minutes: 5
+    steps:
+      - name: Pobranie kodu
+        uses: actions/checkout@v5
+      - name: Kompilacja testow z pomiarem pokrycia
+        run: g++ -std=c++17 --coverage testy.cpp kalkulator.cpp -o testy
+      - name: Testy jednostkowe
+        run: ./testy
+      - name: Katalog raportu pokrycia
+        run: mkdir -p pokrycie
+      - name: Pokrycie kodu
+        run: >-
+          gcovr --filter kalkulator.cpp --exclude-throw-branches
+          --exclude-unreachable-branches --print-summary --html-details
+          pokrycie/pokrycie.html --fail-under-line 100 --fail-under-branch 90
+      - name: Raport pokrycia
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: raport-pokrycia
+          path: pokrycie/
+          retention-days: 7
+
+  testy_systemowe:
+    needs: testy_jednostkowe
+    runs-on: self-hosted
+    timeout-minutes: 5
+    steps:
+      - name: Pobranie kodu
+        uses: actions/checkout@v5
+      - name: Kompilacja programu
+        run: >-
+          g++ -std=c++17 -O2 kalkulator.cpp main.cpp -o kalkulator_sklepowy
+      - name: Testy systemowe
+        run: |
+          cd testy_systemowe
+          mkdir -p wynik
+          NIEZALICZONE=0
+          sprawdz() {
+            ../kalkulator_sklepowy < "$2" > "wynik/$2"
+            if grep -Fq "$3" "wynik/$2"; then
+              echo "$1 ZALICZONY"
+            else
+              echo "$1 NIEZALICZONY: w wynik/$2 brak tekstu $3"
+              NIEZALICZONE=$((NIEZALICZONE + 1))
+            fi
+          }
+          sprawdz TC-1 tc_1.txt "Wynik: 19,80 zl"
+          sprawdz TC-2 tc_2.txt "Nie mozna dzielic przez zero."
+          sprawdz TC-3 tc_3.txt "Po obnizce:       72,00 zl"
+          sprawdz TC-4 tc_4.txt "Razem:    1 728,49 zl"
+          sprawdz TC-5 tc_5.txt "Cena brutto: 12,30 zl"
+          sprawdz TC-6 tc_6.txt "Cena brutto: 1,04 zl"
+          sprawdz TC-7 tc_7.txt "Nieznana opcja."
+          echo "Niezaliczone testy: $NIEZALICZONE"
+          exit $NIEZALICZONE
+      - name: Program
+        uses: actions/upload-artifact@v6
+        with:
+          name: kalkulator-sklepowy
+          path: kalkulator_sklepowy
+          retention-days: 7
