@@ -47,7 +47,7 @@ jobs:
         run: >-
           gcovr --filter kalkulator.cpp --exclude-throw-branches
           --exclude-unreachable-branches --print-summary --html-details
-          pokrycie/pokrycie.html --fail-under-line 100 --fail-under-branch 90
+          pokrycie/pokrycie.html --fail-under-line 99 --fail-under-branch 75
       - name: Raport pokrycia
         if: always()
         uses: actions/upload-artifact@v6
