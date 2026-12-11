@@ -1,0 +1,19 @@
+name: CI kalkulatora sklepowego
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  kompilacja:
+    runs-on: self-hosted
+    timeout-minutes: 5
+    steps:
+      - name: Pobranie kodu
+        uses: actions/checkout@v5
+      - name: Wersja kompilatora
+        run: g++ --version
+      - name: Kompilacja z ostrzezeniami
+        run: >-
+          g++ -std=c++17 -Wall -Wextra -Wpedantic -Wshadow -Wconversion
+          -Werror kalkulator.cpp main.cpp -o kalkulator_sklepowy
