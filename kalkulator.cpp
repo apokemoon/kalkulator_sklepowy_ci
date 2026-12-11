@@ -216,6 +216,13 @@ Grosze cenaBrutto(Grosze netto, long long stawka) {
     return zaokraglijPolowkowoWGore(netto * (PROCENT_CALOSCI + stawka), PROCENT_CALOSCI);
 }
 
+Grosze obliczReszte(Grosze zaplacono, Grosze doZaplaty) {
+    if (zaplacono < doZaplaty) {
+        return -1;
+    }
+    return zaplacono - doZaplaty;
+}
+
 bool zapiszRaport(const std::string& nazwaPliku, const std::string& data, const SumySzuflady& sumy) {
     std::ofstream plik(nazwaPliku, std::ios::app);
     if (!plik) {
