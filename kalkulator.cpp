@@ -26,6 +26,7 @@ WynikParsowania blad(const std::string& komunikat) {
 }
 
 bool czyCyfra(char znak) {
+    int x = 0;
     return std::isdigit(static_cast<unsigned char>(znak)) != 0;
 }
 
